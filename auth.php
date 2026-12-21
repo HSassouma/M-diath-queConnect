@@ -1,9 +1,10 @@
 <?php
+session_start();
 require_once "config/database.php";
 $email=$_POST["email"];
 $password=$_POST["password"];
 if(empty($email)||empty($password)){
-    echo"Veuillez remplir tous les champs";
+    header("Location: login.php");
     exit;
 }
 $sql="select * from users where email =:email";
@@ -13,9 +14,19 @@ $stmt->execute([
 ]);
 $user=$stmt->fetch();
 if($user && password_verify($password,$user["password"])){
-    echo"Connexion réussie";
+   session_regenerate_id(true);
+   $_SESSION["id_user"]=$user["id_user"];
+   $_SESSION["nom"]=$user["nom"];
+   $_SESSION["prenom"]=$user["prenom"];
+   $_SESSION["role"]=$user["role"];
+   header("Location: dashboard.php");
+   
+   exit;
+    
 }else{
-    echo"Email ou mot de passe incorrect";
+    header("Location: login.php");
+    
+
 }
 
 ?>
