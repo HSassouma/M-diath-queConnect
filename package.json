@@ -1,0 +1,15 @@
+
+{
+  "name": "mediathequeconnect",
+  "version": "1.0.0",
+  "description": "MediathequeConnect - PHP and Tailwind CSS project",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./assets/css/style.css -o ./assets/css/output.css --watch"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
