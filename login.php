@@ -24,8 +24,8 @@
             <p class="text-[0.86rem] leading-[1.45] text-[#5B7067]">Accéder à votre espace administrateur</p>
         </div>
          <?php if (isset($_GET["error"])): ?>
-    <p class="text-red-500 text-sm mb-4">
-        Invalid email or password.
+    <p class="text-white text-sm mb-4 bg-red-300 font-semibold rounded-2xl p-3 shadow shadow-red-500 text-center">
+        Invalid email or password
     </p>
 <?php endif; ?>
 
