@@ -23,6 +23,11 @@
             <h1 class="text-[clamp(1.4rem,3vw,1.55rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#102B22]">Connexion</h1>
             <p class="text-[0.86rem] leading-[1.45] text-[#5B7067]">Accéder à votre espace administrateur</p>
         </div>
+         <?php if (isset($_GET["error"])): ?>
+    <p class="text-red-500 text-sm mb-4">
+        Invalid email or password.
+    </p>
+<?php endif; ?>
 
         <form class="flex flex-col gap-3" action="auth.php" method="POST">
             <div class="group relative flex items-center">

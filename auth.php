@@ -24,7 +24,8 @@ if($user && password_verify($password,$user["password"])){
    exit;
     
 }else{
-    header("Location: login.php");
+
+    header("Location: login.php?error=1");
     
 
 }
