@@ -295,17 +295,17 @@ $prets = getPrets($pdo);
     <div class="flex items-center gap-2">
 
         <?php if ($page > 1): ?>
-            <a href="?page=<?= $page - 1 ?>"
-               class="px-4 py-2 rounded-lg border border-slate-200 text-sm hover:bg-slate-50 transition">
-                Précédent
-            </a>
+             <a href="?search=<?= urlencode($search) ?>&page=<?= $page - 1 ?>"
+       class="px-4 py-2 rounded-lg border border-slate-200 text-sm hover:bg-slate-50 transition">
+        Précédent
+    </a>
         <?php endif; ?>
 
         <?php if ($page < $totalePage): ?>
-            <a href="?page=<?= $page + 1 ?>"
-               class="px-4 py-2 rounded-lg bg-[#073d32] text-white text-sm hover:bg-[#0b5545] transition">
-                Suivant
-            </a>
+              <a href="?search=<?= urlencode($search) ?>&page=<?= $page + 1 ?>"
+       class="px-4 py-2 rounded-lg bg-[#073d32] text-white text-sm hover:bg-[#0b5545] transition">
+        Suivant
+    </a>
         <?php endif; ?>
 
     </div>
