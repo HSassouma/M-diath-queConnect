@@ -2,7 +2,6 @@
 session_start();
 require_once "config/database.php";
 require_once "ouvrage_prets_pagination.php";
-require_once "search.php";
 
 if (!isset($_SESSION["id_user"])) {
     header("Location: login.php");
@@ -12,6 +11,19 @@ if (!isset($_SESSION["id_user"])) {
 $prenom = htmlspecialchars($_SESSION["prenom"] ?? "Admin");
 $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
+$search = $_GET["search"] ?? "";
+
+if (!empty($search)) {
+    $result = require "search.php";
+} else {
+    $result = [];
+}
+
+$data = get_ouvrage($pdo, $result);
+$books = $data["books"];
+$page = $data["page"];
+$totalePage = $data["totalePage"];
+$prets = getPrets($pdo);
 
 ?>
 <!DOCTYPE html>
@@ -202,7 +214,7 @@ $role = htmlspecialchars($_SESSION["role"] ?? "admin");
                                 <circle cx="11" cy="11" r="7" stroke-width="1.8"/>
                                 <path stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/>
                             </svg>
-                            <form action="search.php" method="get">
+                            <form action="dashboard.php" method="get">
                                  <input type="search"  name="search" placeholder="Rechercher par titre ou auteur..." class="w-full pl-10 pr-4 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] focus:ring-2 focus:ring-[#0b6b54]/10">
                             </form>
                            
