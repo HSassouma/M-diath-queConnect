@@ -11,10 +11,9 @@ $prenom = htmlspecialchars($_SESSION["prenom"] ?? "Admin");
 $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
 
-$sql = "SELECT * FROM ouvrage";
+$sql = "SELECT o.*,c.libelle AS categories FROM ouvrage o LEFT JOIN ouvrage_categories oc ON o.id_ouvrage= oc.id_ouvrage LEFT JOIN categories c ON oc.id_categorie=c.id_categorie ";
 $stmt = $pdo->query($sql);
 $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
 $sql = "SELECT CONCAT(a.nom, ' ', a.prenom) AS nom_complet, o.titre, p.date_sortie FROM adherents AS a JOIN prets AS p ON a.id_adherent = p.id_adherent JOIN ouvrage AS o ON p.id_ouvrage = o.id_ouvrage";
 $stmt = $pdo->query($sql);
 $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -250,7 +249,7 @@ $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             <td class="px-4 py-4">
                 <span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">
-                    Catégorie
+                 <?=htmlspecialchars($book["categories"])?>
                 </span>
             </td>
 
@@ -384,3 +383,4 @@ $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </main>0
 </body>
 </html>
+
