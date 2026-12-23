@@ -2,7 +2,6 @@
 session_start();
 require_once "config/database.php";
 require_once "ouvrage_prets_pagination.php";
-require_once "filter.php";
 
 if (!isset($_SESSION["id_user"])) {
     header("Location: login.php");
@@ -12,21 +11,20 @@ if (!isset($_SESSION["id_user"])) {
 $prenom = htmlspecialchars($_SESSION["prenom"] ?? "Admin");
 $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
+
 $search = $_GET["search"] ?? "";
+$categories = $_GET["categories"] ?? "";
 
-if (!empty($search)) {
-    $result = require "search.php";
-} else {
-    $result = [];
-}
+$filter = require "filter.php";
 
-$data = get_ouvrage($pdo, $result);
+$data = get_ouvrage($pdo, $filter["books"], $filter["totalBook"]);
 $books = $data["books"];
 $page = $data["page"];
 $totalePage = $data["totalePage"];
-$prets = getPrets($pdo);
 
+$prets = getPrets($pdo);
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -38,7 +36,6 @@ $prets = getPrets($pdo);
 
 <body class="min-h-screen bg-[#f6f8f7] text-slate-800">
 
-    <!-- Navbar -->
     <nav class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
         <div class="max-w-[1600px] mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
 
@@ -96,7 +93,6 @@ $prets = getPrets($pdo);
 
     <main id="dashboard" class="max-w-[1600px] mx-auto px-5 lg:px-8 py-8 space-y-8">
 
-        <!-- Hero -->
         <section class="relative overflow-hidden rounded-2xl bg-[#073d32] text-white p-7 md:p-10">
             <div class="absolute -right-10 -top-20 w-72 h-72 rounded-full border-[35px] border-white/5"></div>
             <div class="absolute right-36 -bottom-32 w-64 h-64 rounded-full border-[30px] border-white/5"></div>
@@ -123,7 +119,6 @@ $prets = getPrets($pdo);
             </div>
         </section>
 
-        <!-- KPI cards -->
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
             <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
@@ -182,10 +177,8 @@ $prets = getPrets($pdo);
 
         </section>
 
-        <!-- Main content: 70% books / 30% loans -->
         <section class="grid grid-cols-1 lg:grid-cols-10 gap-5 items-start">
 
-            <!-- Books: 70% -->
             <div id="ouvrages" class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
 
                 <div class="p-5 md:p-6 border-b border-slate-100">
@@ -208,36 +201,42 @@ $prets = getPrets($pdo);
                         </span>
                     </div>
 
-                    <!-- Search and filter -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
-                        <form action="filter.php" method="get">
+                    <form action="dashboard.php" method="get" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+
                         <div class="relative">
                             <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle cx="11" cy="11" r="7" stroke-width="1.8"/>
                                 <path stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/>
                             </svg>
-                            
-                                 <input type="search"  name="search" placeholder="Rechercher par titre ou auteur..." class="w-full pl-10 pr-4 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] focus:ring-2 focus:ring-[#0b6b54]/10">
-                           
-                           
+
+                            <input
+                                type="search"
+                                name="search"
+                                value="<?= htmlspecialchars($search) ?>"
+                                placeholder="Rechercher par titre ou auteur..."
+                                class="w-full pl-10 pr-4 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] focus:ring-2 focus:ring-[#0b6b54]/10"
+                            >
                         </div>
 
                         <select name="categories" class="w-full px-3 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] bg-white">
                             <option value="">Toutes les catégories</option>
-                            <option>Roman</option>
-                            <option>Science</option>
-                            <option>Histoire</option>
-                            <option>Informatique</option>
-                            <option>Jeunesse</option>
-                            <option>Policier</option>
-                            <option>Biographie</option>
-                            <option>Philosophie</option>
+                            <option value="Roman" <?= $categories === "Roman" ? "selected" : "" ?>>Roman</option>
+                            <option value="Science" <?= $categories === "Science" ? "selected" : "" ?>>Science</option>
+                            <option value="Histoire" <?= $categories === "Histoire" ? "selected" : "" ?>>Histoire</option>
+                            <option value="Informatique" <?= $categories === "Informatique" ? "selected" : "" ?>>Informatique</option>
+                            <option value="Jeunesse" <?= $categories === "Jeunesse" ? "selected" : "" ?>>Jeunesse</option>
+                            <option value="Policier" <?= $categories === "Policier" ? "selected" : "" ?>>Policier</option>
+                            <option value="Biographie" <?= $categories === "Biographie" ? "selected" : "" ?>>Biographie</option>
+                            <option value="Philosophie" <?= $categories === "Philosophie" ? "selected" : "" ?>>Philosophie</option>
                         </select>
-                    </div>
-                     </form>
+
+                        <button type="submit" class="sm:col-span-2 px-4 py-3 rounded-lg bg-[#073d32] text-white text-sm font-semibold hover:bg-[#0b5545] transition">
+                            Rechercher / Filtrer
+                        </button>
+
+                    </form>
                 </div>
 
-                <!-- Books table -->
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left whitespace-nowrap">
                         <thead>
@@ -250,71 +249,87 @@ $prets = getPrets($pdo);
                                 <th class="px-4 py-4 font-semibold text-center">Action</th>
                             </tr>
                         </thead>
-<tbody id="books-table" class="divide-y divide-slate-100">
-    <?php foreach ($books as $book): ?>
-        <tr class="hover:bg-slate-50 transition">
-            <td class="px-5 py-4 font-semibold">
-                <?= htmlspecialchars($book["titre"]) ?>
-            </td>
 
-            <td class="px-4 py-4 text-slate-500">
-                <?= htmlspecialchars($book["auteur"]) ?>
-            </td>
+                        <tbody id="books-table" class="divide-y divide-slate-100">
 
-            <td class="px-4 py-4">
-                <span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">
-                 <?=htmlspecialchars($book["categories"])?>
-                </span>
-            </td>
+                            <?php if (!empty($books)): ?>
 
-            <td class="px-4 py-4">
-                <?= htmlspecialchars($book["annee_publication"]) ?>
-            </td>
+                                <?php foreach ($books as $book): ?>
+                                    <tr class="hover:bg-slate-50 transition">
+                                        <td class="px-5 py-4 font-semibold">
+                                            <?= htmlspecialchars($book["titre"]) ?>
+                                        </td>
 
-            <td class="px-4 py-4 font-medium">
-                <?= htmlspecialchars($book["nombre_exemplaires"]) ?>
-            </td>
+                                        <td class="px-4 py-4 text-slate-500">
+                                            <?= htmlspecialchars($book["auteur"]) ?>
+                                        </td>
 
-            <td class="px-4 py-4 text-center">
-                <button type="button" title="Supprimer"
-                    class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/>
-                    </svg>
-                </button>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-</tbody>
+                                        <td class="px-4 py-4">
+                                            <span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">
+                                                <?= htmlspecialchars($book["categories"] ?? "Non classé") ?>
+                                            </span>
+                                        </td>
+
+                                        <td class="px-4 py-4">
+                                            <?= htmlspecialchars($book["annee_publication"]) ?>
+                                        </td>
+
+                                        <td class="px-4 py-4 font-medium">
+                                            <?= htmlspecialchars($book["nombre_exemplaires"]) ?>
+                                        </td>
+
+                                        <td class="px-4 py-4 text-center">
+                                            <button type="button" title="Supprimer"
+                                                class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/>
+                                                </svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+
+                            <?php else: ?>
+
+                                <tr>
+                                    <td colspan="6" class="px-5 py-8 text-center text-slate-500">
+                                        Aucun ouvrage trouvé.
+                                    </td>
+                                </tr>
+
+                            <?php endif; ?>
+
+                        </tbody>
                     </table>
                 </div>
-<!-- pagination -->
-               <div class="px-5 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
 
-    <p class="text-xs text-slate-500">
-        Page <?= $page ?> sur <?= $totalePage ?>
-    </p>
+                <div class="px-5 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
 
-    <div class="flex items-center gap-2">
+                    <p class="text-xs text-slate-500">
+                        Page <?= $page ?> sur <?= $totalePage ?>
+                    </p>
 
-        <?php if ($page > 1): ?>
-             <a href="?search=<?= urlencode($search) ?>&page=<?= $page - 1 ?>"
-       class="px-4 py-2 rounded-lg border border-slate-200 text-sm hover:bg-slate-50 transition">
-        Précédent
-    </a>
-        <?php endif; ?>
+                    <div class="flex items-center gap-2">
 
-        <?php if ($page < $totalePage): ?>
-              <a href="?search=<?= urlencode($search) ?>&page=<?= $page + 1 ?>"
-       class="px-4 py-2 rounded-lg bg-[#073d32] text-white text-sm hover:bg-[#0b5545] transition">
-        Suivant
-    </a>
-        <?php endif; ?>
+                        <?php if ($page > 1): ?>
+                            <a href="?search=<?= urlencode($search) ?>&categories=<?= urlencode($categories) ?>&page=<?= $page - 1 ?>"
+                                class="px-4 py-2 rounded-lg border border-slate-200 text-sm hover:bg-slate-50 transition">
+                                Précédent
+                            </a>
+                        <?php endif; ?>
 
-    </div>
-</div>
-</div>
-            <!-- Loans: 30% -->
+                        <?php if ($page < $totalePage): ?>
+                            <a href="?search=<?= urlencode($search) ?>&categories=<?= urlencode($categories) ?>&page=<?= $page + 1 ?>"
+                                class="px-4 py-2 rounded-lg bg-[#073d32] text-white text-sm hover:bg-[#0b5545] transition">
+                                Suivant
+                            </a>
+                        <?php endif; ?>
+
+                    </div>
+                </div>
+
+            </div>
+
             <aside class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
 
                 <div class="p-5 border-b border-slate-100">
@@ -394,13 +409,12 @@ $prets = getPrets($pdo);
 
         </section>
 
-        <!-- Footer -->
         <footer class="border-t border-slate-200 pt-5 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
             <p>© 2026 MédiathèqueConnect. Tous droits réservés.</p>
             <p>Lire • Apprendre • Grandir</p>
         </footer>
 
-    </main>0
+    </main>
+
 </body>
 </html>
-

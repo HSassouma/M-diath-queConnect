@@ -1,24 +1,21 @@
 <?php
-function get_ouvrage($pdo,$result){
+function get_ouvrage($pdo,$result,$totalBook = null){
     $limit=10;
 $page=$_GET["page"]?? 1;
-if($page<1){
+if(!is_numeric($page) || $page<1){
     $page=1;
 }
-$offset = ($page - 1) * $limit;
+$page=(int)$page;
+    if($totalBook===null){
 $count=$pdo->query("select count(*) from ouvrage");
 $totalBook=$count->fetchColumn();
+    }
 $totalePage=ceil($totalBook/$limit);
-    if(empty($result)){
-$sql = "SELECT o.*,c.libelle AS categories FROM ouvrage o LEFT JOIN ouvrage_categories oc ON o.id_ouvrage= oc.id_ouvrage LEFT JOIN categories c ON oc.id_categorie=c.id_categorie limit $limit offset $offset ";
-$stmt = $pdo->query($sql);
-$books = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-    else{
-    $books=$result;
-    }
+if($totalePage<1){
+    $totalePage=1;
+}
     return  [
-    "books" => $books,
+    "books" => $result,
     "page" => $page,
     "totalePage" => $totalePage
 ];
