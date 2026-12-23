@@ -347,57 +347,33 @@ $prets = getPrets($pdo);
                         </div>
                     </div>
                 </div>
-
+               
                 <div class="p-5 space-y-4">
-
-                    <div class="flex items-start gap-3 pb-4 border-b border-slate-100">
+ <?php foreach($prets as $pret):?>
+    <?php
+if ($pret["date_retour_reelle"] !== null) {
+    $statut = "Retourné";
+    $couleur = "bg-blue-50 text-blue-700";
+} elseif ($pret["date_retour_prevue"] < date("Y-m-d")) {
+    $statut = "En retard";
+    $couleur = "bg-red-50 text-red-600";
+} else {
+    $statut = "En cours";
+    $couleur = "bg-emerald-50 text-emerald-700";
+}
+?>
+                <div class="flex items-start gap-3 pb-4 border-b border-slate-100">
                         <div class="w-9 h-9 shrink-0 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-bold">FZ</div>
                         <div class="min-w-0 flex-1">
-                            <p class="text-sm font-semibold">Fatima Zahra El Idrissi</p>
-                            <p class="text-xs text-slate-500 mt-1">Dune</p>
+                            <p class="text-sm font-semibold"><?= $pret["nom_complet"]?></p>
+                            <p class="text-xs text-slate-500 mt-1"><?= $pret["titre"]?></p>
                             <div class="flex items-center justify-between mt-2 gap-2">
-                                <span class="text-xs text-slate-400">15/04/2025</span>
-                                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">En cours</span>
+                                <span class="text-xs text-slate-400"><?= $pret["date_sortie"]?></span>
+                                <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-1 text-xs font-semibold whitespace-nowrap <?= $couleur ?>"><?= $statut ?></span>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="flex items-start gap-3 pb-4 border-b border-slate-100">
-                        <div class="w-9 h-9 shrink-0 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center text-xs font-bold">AB</div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-semibold">Ahmed Benali</p>
-                            <p class="text-xs text-slate-500 mt-1">Clean Code</p>
-                            <div class="flex items-center justify-between mt-2 gap-2">
-                                <span class="text-xs text-slate-400">14/04/2025</span>
-                                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">En cours</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-3 pb-4 border-b border-slate-100">
-                        <div class="w-9 h-9 shrink-0 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-bold">SA</div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-semibold">Salma El Amrani</p>
-                            <p class="text-xs text-slate-500 mt-1">Le Petit Prince</p>
-                            <div class="flex items-center justify-between mt-2 gap-2">
-                                <span class="text-xs text-slate-400">12/04/2025</span>
-                                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">En cours</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 shrink-0 rounded-full bg-purple-50 text-purple-700 flex items-center justify-center text-xs font-bold">YM</div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-semibold">Youssef Mansouri</p>
-                            <p class="text-xs text-slate-500 mt-1">Sapiens</p>
-                            <div class="flex items-center justify-between mt-2 gap-2">
-                                <span class="text-xs text-slate-400">10/04/2025</span>
-                                <span class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-1 rounded-full">En retard</span>
-                            </div>
-                        </div>
-                    </div>
-
+                    </div>     
+                <?php endforeach;?>
                     <a href="prets.php" class="flex items-center justify-center gap-2 w-full mt-2 px-4 py-3 rounded-lg border border-slate-200 text-[#073d32] text-sm font-semibold hover:bg-emerald-50 transition">
                         Voir tous les prêts
                         <span>→</span>

@@ -22,7 +22,7 @@ if($totalePage<1){
     
 }
 function getPrets($pdo){
-    $sql = "SELECT CONCAT(a.nom, ' ', a.prenom) AS nom_complet, o.titre, p.date_sortie FROM adherents AS a JOIN prets AS p ON a.id_adherent = p.id_adherent JOIN ouvrage AS o ON p.id_ouvrage = o.id_ouvrage";
+    $sql = "SELECT CONCAT(a.nom, ' ', a.prenom) AS nom_complet, o.titre, p.date_sortie,p.date_retour_prevue,  p.date_retour_reelle FROM adherents AS a JOIN prets AS p ON a.id_adherent = p.id_adherent JOIN ouvrage AS o ON p.id_ouvrage = o.id_ouvrage ORDER BY p.id_pret DESC LIMIT 7;";
 $stmt = $pdo->query($sql);
 $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 return $prets;
