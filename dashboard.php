@@ -12,6 +12,9 @@ $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
 $limit=10;
 $page=$_GET["page"]?? 1;
+if($page<1){
+    $page=1;
+}
 $offset = ($page - 1) * $limit;
 $count=$pdo->query("select count(*) from ouvrage");
 $totalBook=$count->fetchColumn();
