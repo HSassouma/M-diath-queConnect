@@ -2,6 +2,7 @@
 session_start();
 require_once "config/database.php";
 require_once "ouvrage_prets_pagination.php";
+require_once "filter.php";
 
 if (!isset($_SESSION["id_user"])) {
     header("Location: login.php");
@@ -209,18 +210,19 @@ $prets = getPrets($pdo);
 
                     <!-- Search and filter -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+                        <form action="filter.php" method="get">
                         <div class="relative">
                             <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle cx="11" cy="11" r="7" stroke-width="1.8"/>
                                 <path stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/>
                             </svg>
-                            <form action="dashboard.php" method="get">
+                            
                                  <input type="search"  name="search" placeholder="Rechercher par titre ou auteur..." class="w-full pl-10 pr-4 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] focus:ring-2 focus:ring-[#0b6b54]/10">
-                            </form>
+                           
                            
                         </div>
 
-                        <select class="w-full px-3 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] bg-white">
+                        <select name="categories" class="w-full px-3 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] bg-white">
                             <option value="">Toutes les catégories</option>
                             <option>Roman</option>
                             <option>Science</option>
@@ -232,6 +234,7 @@ $prets = getPrets($pdo);
                             <option>Philosophie</option>
                         </select>
                     </div>
+                     </form>
                 </div>
 
                 <!-- Books table -->
