@@ -10,8 +10,14 @@ if (!isset($_SESSION["id_user"])) {
 $prenom = htmlspecialchars($_SESSION["prenom"] ?? "Admin");
 $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
+$limit=10;
+$page=$_GET["page"]?? 1;
+$offset = ($page - 1) * $limit;
+$count=$pdo->query("select count(*) from ouvrage");
+$totalBook=$count->fetchColumn();
+$totalePage=ceil($totalBook/$limit);
 
-$sql = "SELECT o.*,c.libelle AS categories FROM ouvrage o LEFT JOIN ouvrage_categories oc ON o.id_ouvrage= oc.id_ouvrage LEFT JOIN categories c ON oc.id_categorie=c.id_categorie ";
+$sql = "SELECT o.*,c.libelle AS categories FROM ouvrage o LEFT JOIN ouvrage_categories oc ON o.id_ouvrage= oc.id_ouvrage LEFT JOIN categories c ON oc.id_categorie=c.id_categorie limit $limit offset $offset ";
 $stmt = $pdo->query($sql);
 $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $sql = "SELECT CONCAT(a.nom, ' ', a.prenom) AS nom_complet, o.titre, p.date_sortie FROM adherents AS a JOIN prets AS p ON a.id_adherent = p.id_adherent JOIN ouvrage AS o ON p.id_ouvrage = o.id_ouvrage";
@@ -274,26 +280,32 @@ $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </tbody>
                     </table>
                 </div>
+<!-- pagination -->
+               <div class="px-5 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
 
-                <!-- Pagination -->
-                <div class="px-5 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <p class="text-xs text-slate-500">
-                        Affichage de <span class="font-semibold text-slate-700">1 à 10</span> sur <span class="font-semibold text-slate-700">1 215 ouvrages</span>
-                    </p>
+    <p class="text-xs text-slate-500">
+        Page <?= $page ?> sur <?= $totalePage ?>
+    </p>
 
-                    <div class="flex items-center gap-1">
-                        <button type="button" disabled class="w-9 h-9 rounded-lg border border-slate-200 text-slate-300 cursor-not-allowed">‹</button>
-                        <button type="button" class="w-9 h-9 rounded-lg bg-[#073d32] text-white text-sm font-semibold">1</button>
-                        <button type="button" class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm">2</button>
-                        <button type="button" class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm">3</button>
-                        <span class="px-1 text-slate-400">...</span>
-                        <button type="button" class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm">122</button>
-                        <button type="button" class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50">›</button>
-                    </div>
-                </div>
+    <div class="flex items-center gap-2">
 
-            </div>
+        <?php if ($page > 1): ?>
+            <a href="?page=<?= $page - 1 ?>"
+               class="px-4 py-2 rounded-lg border border-slate-200 text-sm hover:bg-slate-50 transition">
+                Précédent
+            </a>
+        <?php endif; ?>
 
+        <?php if ($page < $totalePage): ?>
+            <a href="?page=<?= $page + 1 ?>"
+               class="px-4 py-2 rounded-lg bg-[#073d32] text-white text-sm hover:bg-[#0b5545] transition">
+                Suivant
+            </a>
+        <?php endif; ?>
+
+    </div>
+</div>
+</div>
             <!-- Loans: 30% -->
             <aside class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
 
