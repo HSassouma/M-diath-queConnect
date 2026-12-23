@@ -1,6 +1,8 @@
 <?php
 session_start();
 require_once "config/database.php";
+require_once "ouvrage_prets_pagination.php";
+require_once "search.php";
 
 if (!isset($_SESSION["id_user"])) {
     header("Location: login.php");
@@ -10,22 +12,7 @@ if (!isset($_SESSION["id_user"])) {
 $prenom = htmlspecialchars($_SESSION["prenom"] ?? "Admin");
 $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
-$limit=10;
-$page=$_GET["page"]?? 1;
-if($page<1){
-    $page=1;
-}
-$offset = ($page - 1) * $limit;
-$count=$pdo->query("select count(*) from ouvrage");
-$totalBook=$count->fetchColumn();
-$totalePage=ceil($totalBook/$limit);
 
-$sql = "SELECT o.*,c.libelle AS categories FROM ouvrage o LEFT JOIN ouvrage_categories oc ON o.id_ouvrage= oc.id_ouvrage LEFT JOIN categories c ON oc.id_categorie=c.id_categorie limit $limit offset $offset ";
-$stmt = $pdo->query($sql);
-$books = $stmt->fetchAll(PDO::FETCH_ASSOC);
-$sql = "SELECT CONCAT(a.nom, ' ', a.prenom) AS nom_complet, o.titre, p.date_sortie FROM adherents AS a JOIN prets AS p ON a.id_adherent = p.id_adherent JOIN ouvrage AS o ON p.id_ouvrage = o.id_ouvrage";
-$stmt = $pdo->query($sql);
-$prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -215,7 +202,10 @@ $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <circle cx="11" cy="11" r="7" stroke-width="1.8"/>
                                 <path stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/>
                             </svg>
-                            <input type="search" placeholder="Rechercher par titre ou auteur..." class="w-full pl-10 pr-4 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] focus:ring-2 focus:ring-[#0b6b54]/10">
+                            <form action="search.php" method="get">
+                                 <input type="search"  name="search" placeholder="Rechercher par titre ou auteur..." class="w-full pl-10 pr-4 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] focus:ring-2 focus:ring-[#0b6b54]/10">
+                            </form>
+                           
                         </div>
 
                         <select class="w-full px-3 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] bg-white">
