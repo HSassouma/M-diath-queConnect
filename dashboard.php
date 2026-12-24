@@ -94,6 +94,22 @@ $prets = getPrets($pdo);
 
     <main id="dashboard" class="max-w-[1600px] mx-auto px-5 lg:px-8 py-8 space-y-8">
 
+        <?php if (isset($_GET["delete"]) && $_GET["delete"] === "success"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 shadow-sm" role="alert">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+                <span>Ouvrage supprimé avec succès.</span>
+            </div>
+        <?php elseif (isset($_GET["delete"]) && $_GET["delete"] === "error"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-red-50 px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm" role="alert">
+                <svg class="w-5 h-5 shrink-0 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
+                </svg>
+                <span>Impossible de supprimer cet ouvrage : il est associé à un ou plusieurs prêts.</span>
+            </div>
+        <?php endif; ?>
+
         <section class="relative overflow-hidden rounded-2xl bg-[#073d32] text-white p-7 md:p-10">
             <div class="absolute -right-10 -top-20 w-72 h-72 rounded-full border-[35px] border-white/5"></div>
             <div class="absolute right-36 -bottom-32 w-64 h-64 rounded-full border-[30px] border-white/5"></div>
@@ -291,12 +307,30 @@ $prets = getPrets($pdo);
                                         </td>
 
                                         <td class="px-4 py-4 text-center">
-                                            <button type="button" title="Supprimer"
-                                                class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/>
-                                                </svg>
-                                            </button>
+                                            <div class="flex items-center justify-center gap-2">
+                                                <button type="button" title="Modifier" aria-label="Modifier"
+                                                    class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 hover:bg-slate-100 transition">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9"/>
+                                                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                                                    </svg>
+                                                </button>
+
+                                                <form action="delete_ouvrage.php" method="POST"
+                                                    onsubmit="return confirm('Voulez-vous vraiment supprimer cet ouvrage ?')">
+
+                                                    <input type="hidden" name="id_ouvrage"
+                                                        value="<?= $book["id_ouvrage"] ?>">
+
+                                                    <button type="submit" title="Supprimer"
+                                                        class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition">
+
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/>
+                                                        </svg>
+                                                    </button>
+                                                </form>
+                                            </div>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
