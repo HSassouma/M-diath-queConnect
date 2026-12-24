@@ -32,6 +32,7 @@ $prets = getPrets($pdo);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | MédiathèqueConnect</title>
     <link rel="stylesheet" href="assets/css/output.css">
+
 </head>
 
 <body class="min-h-screen bg-[#f6f8f7] text-slate-800">
@@ -196,9 +197,20 @@ $prets = getPrets($pdo);
                             <p class="text-sm text-slate-500 mt-2">Consultez et gérez les ouvrages de la médiathèque.</p>
                         </div>
 
-                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-2 rounded-lg">
-                            1 215 ouvrages
-                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-2 rounded-lg">
+                                1 215 ouvrages
+                            </span>
+
+                            <button
+                                type="button"
+                                id="open-modal"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#073d32] text-white text-sm font-semibold hover:bg-[#0b5545] transition"
+                            >
+                                <span>+</span>
+                                Ajouter
+                            </button>
+                        </div>
                     </div>
 
                     <form action="dashboard.php" method="get" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
@@ -358,7 +370,7 @@ if ($pret["date_retour_reelle"] !== null) {
     $statut = "En retard";
     $couleur = "bg-red-50 text-red-600";
 } else {
-    $statut = "En cours";
+    $statut = "En cours"; 
     $couleur = "bg-emerald-50 text-emerald-700";
 }
 ?>
@@ -391,6 +403,170 @@ if ($pret["date_retour_reelle"] !== null) {
         </footer>
 
     </main>
+
+    <div id="ouvrage-modal">
+        <div class="ouvrage-modal-card">
+            <div class="ouvrage-modal-header">
+                <div>
+                    <h3>Ajouter un ouvrage</h3>
+                    <p>Remplissez les informations du nouvel ouvrage.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-modal"
+                    class="ouvrage-modal-close"
+                    aria-label="Fermer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <form action="ajouter_ouvrage.php" method="POST" class="ouvrage-modal-form">
+
+                <div class="ouvrage-fields">
+                    <div class="ouvrage-field">
+                        <label for="titre">Titre</label>
+                        <input
+                            type="text"
+                            id="titre"
+                            name="titre"
+                            required
+                            maxlength="100"
+                            placeholder="Titre de l'ouvrage"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field">
+                        <label for="auteur">Auteur</label>
+                        <input
+                            type="text"
+                            id="auteur"
+                            name="auteur"
+                            required
+                            maxlength="50"
+                            placeholder="Nom de l'auteur"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field">
+                        <label for="annee_publication">Année de publication</label>
+                        <input
+                            type="number"
+                            id="annee_publication"
+                            name="annee_publication"
+                            required
+                            min="1000"
+                            max="9999"
+                            placeholder="2026"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field">
+                        <label for="nombre_exemplaires">Nombre d'exemplaires</label>
+                        <input
+                            type="number"
+                            id="nombre_exemplaires"
+                            name="nombre_exemplaires"
+                            required
+                            min="1"
+                            placeholder="5"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field ouvrage-field-full">
+                        <label for="isbn">ISBN</label>
+                        <input
+                            type="text"
+                            id="isbn"
+                            name="isbn"
+                            required
+                            maxlength="15"
+                            placeholder="ISBN de l'ouvrage"
+                            class="ouvrage-input"
+                        >
+                    </div>
+                </div>
+
+                <div class="ouvrage-categories">
+                    <p class="ouvrage-section-label">Catégories</p>
+                    <div class="ouvrage-categories-grid">
+                        <?php
+                        $listeCategories = [
+                            "Roman", "Science", "Histoire", "Informatique",
+                            "Jeunesse", "Policier", "Biographie", "Philosophie"
+                        ];
+                        ?>
+
+                        <?php foreach ($listeCategories as $categorie): ?>
+                            <label class="ouvrage-category">
+                                <input
+                                    type="checkbox"
+                                    name="categories[]"
+                                    value="<?= htmlspecialchars($categorie) ?>"
+                                >
+                                <?= htmlspecialchars($categorie) ?>
+                            </label>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+
+                <div class="ouvrage-modal-actions">
+                    <button
+                        type="button"
+                        id="cancel-modal"
+                        class="ouvrage-btn ouvrage-btn-secondary"
+                    >
+                        Annuler
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="ouvrage-btn ouvrage-btn-primary"
+                    >
+                        Enregistrer
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("ouvrage-modal");
+        const openButton = document.getElementById("open-modal");
+        const closeButton = document.getElementById("close-modal");
+        const cancelButton = document.getElementById("cancel-modal");
+
+      openButton.addEventListener("click", function () {
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+});
+
+        function closeModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        closeButton.addEventListener("click", closeModal);
+        cancelButton.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
 
 </body>
 </html>
