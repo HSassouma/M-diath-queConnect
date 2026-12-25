@@ -1,9 +1,9 @@
 <?php
 session_start();
-require_once "config/database.php";
+require_once __DIR__ . "/../config/database.php";
 
 if (!isset($_SESSION["id_user"])) {
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit;
 }
 
@@ -50,7 +50,7 @@ $ouvrages = $stmtOuvrages->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion des prêts | MédiathèqueConnect</title>
-    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="../assets/css/output.css">
 </head>
 
 <body class="min-h-screen bg-[#f6f8f7] text-slate-800">
@@ -58,7 +58,7 @@ $ouvrages = $stmtOuvrages->fetchAll();
     <nav class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
         <div class="max-w-[1600px] mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
 
-            <a href="dashboard.php" class="flex items-center gap-3">
+            <a href="../dashboard.php" class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-[#073d32] text-white flex items-center justify-center">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C9.5 3.8 5.5 3.5 2.5 4.5v14c3-1 7-.7 9.5 2 2.5-2.7 6.5-3 9.5-2v-14c-3-1-7-.7-9.5 2Z"/>
@@ -73,7 +73,7 @@ $ouvrages = $stmtOuvrages->fetchAll();
             </a>
 
             <div class="hidden md:flex items-center gap-2">
-                <a href="dashboard.php" class="flex items-center gap-2 px-4 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-[#073d32] font-medium text-sm transition">
+                <a href="../dashboard.php" class="flex items-center gap-2 px-4 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-[#073d32] font-medium text-sm transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/>
                     </svg>
@@ -101,7 +101,7 @@ $ouvrages = $stmtOuvrages->fetchAll();
                     </svg>
                 </button>
 
-                <a href="logout.php" title="Déconnexion" class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition">
+                <a href="../logout.php" title="Déconnexion" class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
                     </svg>

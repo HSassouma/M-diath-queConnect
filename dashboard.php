@@ -15,7 +15,7 @@ $role = htmlspecialchars($_SESSION["role"] ?? "admin");
 $search = $_GET["search"] ?? "";
 $categories = $_GET["categories"] ?? "";
 
-$filter = require "filter.php";
+$filter = require __DIR__ . "/ouvrage/filter.php";
 
 $data = get_ouvrage($pdo, $filter["books"], $filter["totalBook"]);
 $books = $data["books"];
@@ -284,7 +284,7 @@ $prets = getPrets($pdo);
                                                     </svg>
                                                 </button>
 
-                                                <form action="delete_ouvrage.php" method="POST"
+                                                <form action="ouvrage/delete_ouvrage.php" method="POST"
                                                     onsubmit="return confirm('Voulez-vous vraiment supprimer cet ouvrage ?')">
 
                                                     <input type="hidden" name="id_ouvrage"
@@ -388,7 +388,7 @@ if ($pret["date_retour_reelle"] !== null) {
                         </div>
                     </div>     
                 <?php endforeach;?>
-                    <a href="prets.php" class="flex items-center justify-center gap-2 w-full mt-2 px-4 py-3 rounded-lg border border-slate-200 text-[#073d32] text-sm font-semibold hover:bg-emerald-50 transition">
+                    <a href="prets/prets.php" class="flex items-center justify-center gap-2 w-full mt-2 px-4 py-3 rounded-lg border border-slate-200 text-[#073d32] text-sm font-semibold hover:bg-emerald-50 transition">
                         Voir tous les prêts
                         <span>→</span>
                     </a>
@@ -424,7 +424,7 @@ if ($pret["date_retour_reelle"] !== null) {
                 </button>
             </div>
 
-            <form action="ajouter_ouvrage.php" method="POST" class="ouvrage-modal-form">
+            <form action="ouvrage/ajouter_ouvrage.php" method="POST" class="ouvrage-modal-form">
 
                 <div class="ouvrage-fields">
                     <div class="ouvrage-field">
@@ -556,7 +556,7 @@ if ($pret["date_retour_reelle"] !== null) {
                 </button>
             </div>
 
-            <form action="modifier_ouvrage.php" method="POST" class="ouvrage-modal-form">
+            <form action="ouvrage/modifier_ouvrage.php" method="POST" class="ouvrage-modal-form">
 
                 <input type="hidden" id="modifier-id" name="id_ouvrage" value="">
 

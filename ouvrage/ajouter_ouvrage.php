@@ -1,7 +1,7 @@
 
 <?php
 
-require_once "config/database.php";
+require_once __DIR__ . "/../config/database.php";
 session_start();
 
 $titre = $_POST["titre"];
@@ -58,7 +58,7 @@ try {
 
     $pdo->commit();
 
-    header("Location: dashboard.php?ajouter=success");
+    header("Location: ../dashboard.php?ajouter=success");
     exit;
 
 } catch (PDOException $e) {

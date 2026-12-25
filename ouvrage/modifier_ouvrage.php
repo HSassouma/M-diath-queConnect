@@ -1,6 +1,6 @@
 <?php
 
-require_once "config/database.php";
+require_once __DIR__ . "/../config/database.php";
 
 $id_ouvrage = $_POST["id_ouvrage"];
 $titre = $_POST["titre"];
@@ -67,14 +67,14 @@ try {
 
     $pdo->commit();
 
-    header("Location: dashboard.php?modifier=success");
+    header("Location: ../dashboard.php?modifier=success");
     exit;
 
 } catch (PDOException $e) {
 
     $pdo->rollBack();
 
-    header("Location: dashboard.php?modifier=error");
+    header("Location: ../dashboard.php?modifier=error");
     exit;
 
 }
