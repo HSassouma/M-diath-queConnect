@@ -100,19 +100,22 @@ MediathequeConnect/
 │   └── database.php               # Connexion PDO à MySQL (base bibliotech)
 ├── database/
 │   └── bibliotech.sql             # Vide (0 octet) — aucun dump fourni
-├── ajouter_ouvrage.php            # Ajout d'un ouvrage et de ses catégories
-├── ajouter_prets.php              # Enregistrement d'un prêt avec contrôles de disponibilité
+├── ouvrage/
+│   ├── ajouter_ouvrage.php        # Ajout d'un ouvrage et de ses catégories
+│   ├── delete_ouvrage.php         # Suppression d'un ouvrage (POST)
+│   ├── filter.php                 # Recherche, filtre par catégorie et pagination du catalogue
+│   └── modifier_ouvrage.php       # Modification d'un ouvrage et de ses catégories
+├── prets/
+│   ├── ajouter_prets.php          # Enregistrement d'un prêt avec contrôles de disponibilité
+│   ├── prets.php                  # Page de gestion des prêts
+│   ├── recherche_pret.php         # Recherche et pagination des prêts
+│   └── retourner_pret.php         # Enregistrement du retour d'un prêt
+├── .gitignore
 ├── auth.php                       # Vérification des identifiants et ouverture de session
 ├── dashboard.php                  # Tableau de bord : catalogue, filtres, CRUD, prêts récents
-├── delete_ouvrage.php             # Suppression d'un ouvrage (POST)
-├── filter.php                     # Recherche, filtre par catégorie et pagination du catalogue
 ├── login.php                      # Page de connexion
 ├── logout.php                     # Déconnexion
-├── modifier_ouvrage.php           # Modification d'un ouvrage et de ses catégories
 ├── ouvrage_prets_pagination.php   # Helpers : pagination du catalogue et 7 derniers prêts
-├── prets.php                      # Page de gestion des prêts
-├── recherche_pret.php             # Recherche et pagination des prêts
-├── retourner_pret.php             # Enregistrement du retour d'un prêt
 ├── package.json
 ├── package-lock.json
 └── README.md
