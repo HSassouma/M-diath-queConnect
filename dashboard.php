@@ -110,6 +110,22 @@ $prets = getPrets($pdo);
             </div>
         <?php endif; ?>
 
+        <?php if (isset($_GET["modifier"]) && $_GET["modifier"] === "success"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 shadow-sm" role="alert">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+                <span>Ouvrage modifié avec succès.</span>
+            </div>
+        <?php elseif (isset($_GET["modifier"]) && $_GET["modifier"] === "error"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-red-50 px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm" role="alert">
+                <svg class="w-5 h-5 shrink-0 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
+                </svg>
+                <span>Impossible de modifier cet ouvrage. Vérifiez les informations saisies.</span>
+            </div>
+        <?php endif; ?>
+
         <section class="relative overflow-hidden rounded-2xl bg-[#073d32] text-white p-7 md:p-10">
             <div class="absolute -right-10 -top-20 w-72 h-72 rounded-full border-[35px] border-white/5"></div>
             <div class="absolute right-36 -bottom-32 w-64 h-64 rounded-full border-[30px] border-white/5"></div>
@@ -136,63 +152,7 @@ $prets = getPrets($pdo);
             </div>
         </section>
 
-        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-
-            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C9.5 3.8 5.5 3.5 2.5 4.5v14c3-1 7-.7 9.5 2 2.5-2.7 6.5-3 9.5-2v-14c-3-1-7-.7-9.5 2Z"/>
-                            <path stroke-width="1.7" stroke-linecap="round" d="M12 6.5v14"/>
-                        </svg>
-                    </div>
-                    <span class="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Catalogue</span>
-                </div>
-                <p class="text-3xl font-bold mt-4">1 215</p>
-                <p class="text-sm text-slate-500 mt-1">Ouvrages</p>
-            </div>
-
-            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/>
-                        </svg>
-                    </div>
-                    <span class="text-xs text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">Membres</span>
-                </div>
-                <p class="text-3xl font-bold mt-4">1 200</p>
-                <p class="text-sm text-slate-500 mt-1">Adhérents</p>
-            </div>
-
-            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M17 3 21 7l-4 4M3 7h18M7 21l-4-4 4-4m14 4H3"/>
-                        </svg>
-                    </div>
-                    <span class="text-xs text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full">Emprunts</span>
-                </div>
-                <p class="text-3xl font-bold mt-4">342</p>
-                <p class="text-sm text-slate-500 mt-1">Prêts en cours</p>
-            </div>
-
-            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="3" y="5" width="18" height="16" rx="2" stroke-width="1.8"/>
-                            <path stroke-width="1.8" stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/>
-                        </svg>
-                    </div>
-                    <span class="text-xs text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">Ce mois</span>
-                </div>
-                <p class="text-3xl font-bold mt-4">128</p>
-                <p class="text-sm text-slate-500 mt-1">Retours effectués</p>
-            </div>
-
-        </section>
+        
 
         <section class="grid grid-cols-1 lg:grid-cols-10 gap-5 items-start">
 
@@ -309,7 +269,15 @@ $prets = getPrets($pdo);
                                         <td class="px-4 py-4 text-center">
                                             <div class="flex items-center justify-center gap-2">
                                                 <button type="button" title="Modifier" aria-label="Modifier"
-                                                    class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 hover:bg-slate-100 transition">
+                                                    class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 hover:bg-slate-100 transition"
+                                                    data-id="<?= $book["id_ouvrage"] ?>"
+                                                    data-titre="<?= htmlspecialchars($book["titre"]) ?>"
+                                                    data-auteur="<?= htmlspecialchars($book["auteur"]) ?>"
+                                                    data-annee="<?= htmlspecialchars($book["annee_publication"]) ?>"
+                                                    data-exemplaires="<?= htmlspecialchars($book["nombre_exemplaires"]) ?>"
+                                                    data-isbn="<?= htmlspecialchars($book["isbn"]) ?>"
+                                                    data-categories="<?= htmlspecialchars($book["categories"] ?? "") ?>"
+                                                    onclick="ouvrirModifier(this)">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9"/>
                                                         <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
@@ -570,6 +538,133 @@ if ($pret["date_retour_reelle"] !== null) {
         </div>
     </div>
 
+    <div id="modifier-modal">
+        <div class="ouvrage-modal-card">
+            <div class="ouvrage-modal-header">
+                <div>
+                    <h3>Modifier un ouvrage</h3>
+                    <p>Modifiez les informations de cet ouvrage.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-modifier"
+                    class="ouvrage-modal-close"
+                    aria-label="Fermer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <form action="modifier_ouvrage.php" method="POST" class="ouvrage-modal-form">
+
+                <input type="hidden" id="modifier-id" name="id_ouvrage" value="">
+
+                <div class="ouvrage-fields">
+                    <div class="ouvrage-field">
+                        <label for="modifier-titre">Titre</label>
+                        <input
+                            type="text"
+                            id="modifier-titre"
+                            name="titre"
+                            required
+                            maxlength="100"
+                            placeholder="Titre de l'ouvrage"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field">
+                        <label for="modifier-auteur">Auteur</label>
+                        <input
+                            type="text"
+                            id="modifier-auteur"
+                            name="auteur"
+                            required
+                            maxlength="50"
+                            placeholder="Nom de l'auteur"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field">
+                        <label for="modifier-annee">Année de publication</label>
+                        <input
+                            type="number"
+                            id="modifier-annee"
+                            name="annee_publication"
+                            required
+                            min="1000"
+                            max="9999"
+                            placeholder="2026"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field">
+                        <label for="modifier-exemplaires">Nombre d'exemplaires</label>
+                        <input
+                            type="number"
+                            id="modifier-exemplaires"
+                            name="nombre_exemplaires"
+                            required
+                            min="1"
+                            placeholder="5"
+                            class="ouvrage-input"
+                        >
+                    </div>
+
+                    <div class="ouvrage-field ouvrage-field-full">
+                        <label for="modifier-isbn">ISBN</label>
+                        <input
+                            type="text"
+                            id="modifier-isbn"
+                            name="isbn"
+                            required
+                            maxlength="15"
+                            placeholder="ISBN de l'ouvrage"
+                            class="ouvrage-input"
+                        >
+                    </div>
+                </div>
+
+                <div class="ouvrage-categories">
+                    <p class="ouvrage-section-label">Catégories</p>
+                    <div class="ouvrage-categories-grid">
+                        <?php foreach ($listeCategories as $categorie): ?>
+                            <label class="ouvrage-category">
+                                <input
+                                    type="checkbox"
+                                    name="categories[]"
+                                    value="<?= htmlspecialchars($categorie) ?>"
+                                >
+                                <?= htmlspecialchars($categorie) ?>
+                            </label>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+
+                <div class="ouvrage-modal-actions">
+                    <button
+                        type="button"
+                        id="cancel-modifier"
+                        class="ouvrage-btn ouvrage-btn-secondary"
+                    >
+                        Annuler
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="ouvrage-btn ouvrage-btn-primary"
+                    >
+                        Enregistrer les modifications
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
     <script>
         const modal = document.getElementById("ouvrage-modal");
         const openButton = document.getElementById("open-modal");
@@ -598,6 +693,46 @@ if ($pret["date_retour_reelle"] !== null) {
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape") {
                 closeModal();
+            }
+        });
+        const modifierModal = document.getElementById("modifier-modal");
+        const closeModifierButton = document.getElementById("close-modifier");
+        const cancelModifierButton = document.getElementById("cancel-modifier");
+
+        function ouvrirModifier(button) {
+            document.getElementById("modifier-id").value = button.dataset.id;
+            document.getElementById("modifier-titre").value = button.dataset.titre;
+            document.getElementById("modifier-auteur").value = button.dataset.auteur;
+            document.getElementById("modifier-annee").value = button.dataset.annee;
+            document.getElementById("modifier-exemplaires").value = button.dataset.exemplaires;
+            document.getElementById("modifier-isbn").value = button.dataset.isbn;
+
+            const categoriesChoisies = button.dataset.categories.split(", ");
+            const casesCategories = modifierModal.querySelectorAll('input[name="categories[]"]');
+
+            casesCategories.forEach(function (caseCategorie) {
+                caseCategorie.checked = categoriesChoisies.includes(caseCategorie.value);
+            });
+
+            modifierModal.classList.add("flex");
+        }
+
+        function fermerModifier() {
+            modifierModal.classList.remove("flex");
+        }
+
+        closeModifierButton.addEventListener("click", fermerModifier);
+        cancelModifierButton.addEventListener("click", fermerModifier);
+
+        modifierModal.addEventListener("click", function (event) {
+            if (event.target === modifierModal) {
+                fermerModifier();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                fermerModifier();
             }
         });
     </script>
