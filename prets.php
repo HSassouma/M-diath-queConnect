@@ -264,9 +264,13 @@ $ouvrages = $stmtOuvrages->fetchAll();
 
                                     <td class="px-4 py-4 text-center">
                                         <?php if ($pret["date_retour_reelle"] === null): ?>
-                                            <button type="button" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 transition">
-                                                Retourner
-                                            </button>
+                                            <form action="retourner_pret.php" method="POST">
+        <input type="hidden" name="id_pret" value="<?= $pret["id_pret"] ?>">
+
+        <button type="submit" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 transition">
+            Retourner
+        </button>
+    </form>
                                         <?php else: ?>
                                             <span class="text-xs text-slate-400">Terminé</span>
                                         <?php endif; ?>
