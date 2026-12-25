@@ -2,6 +2,7 @@
 <?php
 session_start();
 require_once "config/database.php";
+require_once "afficher_prets.php";
 
 if (!isset($_SESSION["id_user"])) {
     header("Location: login.php");
@@ -11,6 +12,13 @@ if (!isset($_SESSION["id_user"])) {
 $prenom = htmlspecialchars($_SESSION["prenom"] ?? "Admin");
 $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
+
+$data = get_prets_pagination($pdo);
+
+$prets = $data["prets"];
+$page = $data["page"];
+$totalPages = $data["totalPages"];
+$totalPrets = $data["totalPrets"];
 ?>
 
 <!DOCTYPE html>
@@ -174,63 +182,112 @@ $role = htmlspecialchars($_SESSION["role"] ?? "admin");
 
                     <tbody class="divide-y divide-slate-100">
 
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-5 py-4 font-semibold">Ahmed Benali</td>
-                            <td class="px-4 py-4 text-slate-500">PHP pour débutants</td>
-                            <td class="px-4 py-4">25/12/2026</td>
-                            <td class="px-4 py-4">04/01/2027</td>
-                            <td class="px-4 py-4">
-                                <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700">
-                                    En cours
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 text-center">
-                                <button type="button" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 transition">
-                                    Retourner
-                                </button>
-                            </td>
-                        </tr>
+                        <?php if (count($prets) > 0): ?>
 
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-5 py-4 font-semibold">Sara El Amrani</td>
-                            <td class="px-4 py-4 text-slate-500">JavaScript moderne</td>
-                            <td class="px-4 py-4">10/12/2026</td>
-                            <td class="px-4 py-4">20/12/2026</td>
-                            <td class="px-4 py-4">
-                                <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-1 text-xs font-semibold bg-red-50 text-red-600">
-                                    En retard
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 text-center">
-                                <button type="button" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 transition">
-                                    Retourner
-                                </button>
-                            </td>
-                        </tr>
+                            <?php foreach ($prets as $pret): ?>
 
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-5 py-4 font-semibold">Youssef Alaoui</td>
-                            <td class="px-4 py-4 text-slate-500">SQL et bases de données</td>
-                            <td class="px-4 py-4">01/12/2026</td>
-                            <td class="px-4 py-4">11/12/2026</td>
-                            <td class="px-4 py-4">
-                                <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-1 text-xs font-semibold bg-blue-50 text-blue-700">
-                                    Retourné
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 text-center">
-                                <span class="text-xs text-slate-400">Terminé</span>
-                            </td>
-                        </tr>
+                                <?php
+                                if ($pret["date_retour_reelle"] !== null) {
+                                    $statut = "Retourné";
+                                    $couleur = "bg-blue-50 text-blue-700";
+                                } elseif ($pret["date_retour_prevue"] < date("Y-m-d")) {
+                                    $statut = "En retard";
+                                    $couleur = "bg-red-50 text-red-600";
+                                } else {
+                                    $statut = "En cours";
+                                    $couleur = "bg-emerald-50 text-emerald-700";
+                                }
+                                ?>
+
+                                <tr class="hover:bg-slate-50 transition">
+
+                                    <td class="px-5 py-4 font-semibold">
+                                        <?= htmlspecialchars($pret["nom_complet"]) ?>
+                                    </td>
+
+                                    <td class="px-4 py-4 text-slate-500">
+                                        <?= htmlspecialchars($pret["titre"]) ?>
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <?= date("d/m/Y", strtotime($pret["date_sortie"])) ?>
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <?= date("d/m/Y", strtotime($pret["date_retour_prevue"])) ?>
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-1 text-xs font-semibold <?= $couleur ?>">
+                                            <?= $statut ?>
+                                        </span>
+                                    </td>
+
+                                    <td class="px-4 py-4 text-center">
+                                        <?php if ($pret["date_retour_reelle"] === null): ?>
+                                            <button type="button" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 transition">
+                                                Retourner
+                                            </button>
+                                        <?php else: ?>
+                                            <span class="text-xs text-slate-400">Terminé</span>
+                                        <?php endif; ?>
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        <?php else: ?>
+
+                            <tr>
+                                <td colspan="6" class="px-5 py-10 text-center text-slate-400">
+                                    Aucun prêt trouvé.
+                                </td>
+                            </tr>
+
+                        <?php endif; ?>
 
                     </tbody>
                 </table>
             </div>
 
-            <div class="px-5 py-4 border-t border-slate-100">
+            <div class="px-5 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+
                 <p class="text-xs text-slate-500">
-                    Affichage des prêts récents.
+                    Page <?= $page ?> sur <?= $totalPages ?>
+                    — <?= $totalPrets ?> prêts au total
                 </p>
+
+                <div class="flex items-center gap-2">
+
+                    <?php if ($page > 1): ?>
+                        <a
+                            href="?page_prets=<?= $page - 1 ?>#liste-prets"
+                            class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition"
+                        >
+                            Précédent
+                        </a>
+                    <?php else: ?>
+                        <span class="px-4 py-2 rounded-lg border border-slate-100 text-sm text-slate-300 cursor-not-allowed">
+                            Précédent
+                        </span>
+                    <?php endif; ?>
+
+                    <?php if ($page < $totalPages): ?>
+                        <a
+                            href="?page_prets=<?= $page + 1 ?>#liste-prets"
+                            class="px-4 py-2 rounded-lg bg-[#073d32] text-white text-sm font-medium hover:bg-[#0b5545] transition"
+                        >
+                            Suivant
+                        </a>
+                    <?php else: ?>
+                        <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-400 text-sm cursor-not-allowed">
+                            Suivant
+                        </span>
+                    <?php endif; ?>
+
+                </div>
+
             </div>
 
         </section>
