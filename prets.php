@@ -18,6 +18,29 @@ $page = $data["page"];
 $totalPages = $data["totalPages"];
 $totalPrets = $data["totalPrets"];
 $search = $search ?? "";
+
+$messageErreur = "";
+$raison = $_GET["raison"] ?? "";
+
+if ($raison === "adherent") {
+    $messageErreur = "Impossible d'enregistrer le prêt : l'adhérent sélectionné n'existe pas.";
+} elseif ($raison === "ouvrage") {
+    $messageErreur = "Impossible d'enregistrer le prêt : l'ouvrage sélectionné n'existe pas.";
+} elseif ($raison === "statut") {
+    $messageErreur = "Impossible d'enregistrer le prêt : cet adhérent n'est pas actif.";
+} elseif ($raison === "stock") {
+    $messageErreur = "Impossible d'enregistrer le prêt : aucun exemplaire disponible pour cet ouvrage.";
+} elseif ($raison === "invalide") {
+    $messageErreur = "Impossible d'enregistrer le prêt : les informations envoyées sont invalides.";
+}
+
+$stmtAdherents = $pdo->prepare("SELECT id_adherent, nom, prenom, statut FROM adherents ORDER BY nom, prenom, id_adherent");
+$stmtAdherents->execute();
+$adherents = $stmtAdherents->fetchAll();
+
+$stmtOuvrages = $pdo->prepare("SELECT id_ouvrage, titre, auteur FROM ouvrage ORDER BY titre, auteur, id_ouvrage");
+$stmtOuvrages->execute();
+$ouvrages = $stmtOuvrages->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -88,6 +111,22 @@ $search = $search ?? "";
     </nav>
 
     <main class="max-w-[1600px] mx-auto px-5 lg:px-8 py-8 space-y-8">
+
+        <?php if (isset($_GET["ajouter"]) && $_GET["ajouter"] === "success"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 shadow-sm" role="alert">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+                <span>Prêt enregistré avec succès.</span>
+            </div>
+        <?php elseif (isset($_GET["ajouter"]) && $_GET["ajouter"] === "error"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-red-50 px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm" role="alert">
+                <svg class="w-5 h-5 shrink-0 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
+                </svg>
+                <span><?= htmlspecialchars($messageErreur !== "" ? $messageErreur : "Impossible d'enregistrer le prêt. Vérifiez les informations saisies.") ?></span>
+            </div>
+        <?php endif; ?>
 
         <section class="relative overflow-hidden rounded-2xl bg-[#073d32] text-white p-7 md:p-10">
             <div class="absolute -right-10 -top-20 w-72 h-72 rounded-full border-[35px] border-white/5"></div>
@@ -299,7 +338,7 @@ $search = $search ?? "";
 
     </main>
 
-    <div id="pret-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-slate-900/50 p-5">
+    <div id="pret-modal">
 
         <div class="ouvrage-modal-card">
 
@@ -319,32 +358,42 @@ $search = $search ?? "";
                 </button>
             </div>
 
-            <form action="#" method="POST" class="ouvrage-modal-form">
+            <form action="ajouter_prets.php" method="POST" class="ouvrage-modal-form">
 
                 <div class="ouvrage-fields">
 
                     <div class="ouvrage-field ouvrage-field-full">
-                        <label for="nom_adherent">Nom de l'adhérent</label>
-                        <input
-                            type="text"
-                            id="nom_adherent"
-                            name="nom_adherent"
+                        <label for="id_adherent">Nom de l'adhérent</label>
+                        <select
+                            id="id_adherent"
+                            name="id_adherent"
                             required
-                            placeholder="Nom complet de l'adhérent"
                             class="ouvrage-input"
                         >
+                            <option value="">Sélectionner un adhérent</option>
+                            <?php foreach ($adherents as $adherent): ?>
+                                <option value="<?= $adherent["id_adherent"] ?>">
+                                    <?= htmlspecialchars($adherent["nom"] . " " . $adherent["prenom"]) ?> (#<?= $adherent["id_adherent"] ?>) — <?= htmlspecialchars($adherent["statut"]) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
 
                     <div class="ouvrage-field ouvrage-field-full">
-                        <label for="titre_ouvrage">Titre de l'ouvrage</label>
-                        <input
-                            type="text"
-                            id="titre_ouvrage"
-                            name="titre_ouvrage"
+                        <label for="id_ouvrage">Titre de l'ouvrage</label>
+                        <select
+                            id="id_ouvrage"
+                            name="id_ouvrage"
                             required
-                            placeholder="Titre de l'ouvrage"
                             class="ouvrage-input"
                         >
+                            <option value="">Sélectionner un ouvrage</option>
+                            <?php foreach ($ouvrages as $ouvrage): ?>
+                                <option value="<?= $ouvrage["id_ouvrage"] ?>">
+                                    <?= htmlspecialchars($ouvrage["titre"]) ?> — <?= htmlspecialchars($ouvrage["auteur"]) ?> (#<?= $ouvrage["id_ouvrage"] ?>)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
 
                 </div>
@@ -381,12 +430,10 @@ $search = $search ?? "";
         const cancelPretButton = document.getElementById("cancel-pret-modal");
 
         function ouvrirPretModal() {
-            pretModal.classList.remove("hidden");
             pretModal.classList.add("flex");
         }
 
         function fermerPretModal() {
-            pretModal.classList.add("hidden");
             pretModal.classList.remove("flex");
         }
 
