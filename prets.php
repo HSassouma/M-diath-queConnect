@@ -1,8 +1,6 @@
-
 <?php
 session_start();
 require_once "config/database.php";
-require_once "afficher_prets.php";
 
 if (!isset($_SESSION["id_user"])) {
     header("Location: login.php");
@@ -13,12 +11,13 @@ $prenom = htmlspecialchars($_SESSION["prenom"] ?? "Admin");
 $nom = htmlspecialchars($_SESSION["nom"] ?? "");
 $role = htmlspecialchars($_SESSION["role"] ?? "admin");
 
-$data = get_prets_pagination($pdo);
+$data = require "recherche_pret.php";
 
 $prets = $data["prets"];
 $page = $data["page"];
 $totalPages = $data["totalPages"];
 $totalPrets = $data["totalPrets"];
+$search = $search ?? "";
 ?>
 
 <!DOCTYPE html>
@@ -159,6 +158,7 @@ $totalPrets = $data["totalPrets"];
                         <input
                             type="search"
                             name="search"
+                            value="<?= htmlspecialchars($search) ?>"
                             placeholder="Rechercher par nom d'adhérent ou titre d'ouvrage..."
                             class="w-full pl-10 pr-4 py-3 text-sm border border-slate-200 rounded-lg outline-none focus:border-[#0b6b54] focus:ring-2 focus:ring-[#0b6b54]/10"
                         >
@@ -262,7 +262,7 @@ $totalPrets = $data["totalPrets"];
 
                     <?php if ($page > 1): ?>
                         <a
-                            href="?page_prets=<?= $page - 1 ?>#liste-prets"
+                            href="?search=<?= urlencode($search) ?>&page_prets=<?= $page - 1 ?>#liste-prets"
                             class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition"
                         >
                             Précédent
@@ -275,7 +275,7 @@ $totalPrets = $data["totalPrets"];
 
                     <?php if ($page < $totalPages): ?>
                         <a
-                            href="?page_prets=<?= $page + 1 ?>#liste-prets"
+                            href="?search=<?= urlencode($search) ?>&page_prets=<?= $page + 1 ?>#liste-prets"
                             class="px-4 py-2 rounded-lg bg-[#073d32] text-white text-sm font-medium hover:bg-[#0b5545] transition"
                         >
                             Suivant
