@@ -21,6 +21,7 @@ $search = $search ?? "";
 
 $messageErreur = "";
 $raison = $_GET["raison"] ?? "";
+$retour = $_GET["retour"] ?? "";
 
 if ($raison === "adherent") {
     $messageErreur = "Impossible d'enregistrer le prêt : l'adhérent sélectionné n'existe pas.";
@@ -125,6 +126,16 @@ $ouvrages = $stmtOuvrages->fetchAll();
                     <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
                 </svg>
                 <span><?= htmlspecialchars($messageErreur !== "" ? $messageErreur : "Impossible d'enregistrer le prêt. Vérifiez les informations saisies.") ?></span>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($retour === "success"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 shadow-sm" role="alert">
+                <span>Le retour de l'ouvrage a été enregistré avec succès.</span>
+            </div>
+        <?php elseif ($retour === "error"): ?>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 shadow-sm" role="alert">
+                <span>Impossible d'effectuer le retour. Ce prêt est introuvable ou déjà retourné.</span>
             </div>
         <?php endif; ?>
 
@@ -265,12 +276,12 @@ $ouvrages = $stmtOuvrages->fetchAll();
                                     <td class="px-4 py-4 text-center">
                                         <?php if ($pret["date_retour_reelle"] === null): ?>
                                             <form action="retourner_pret.php" method="POST">
-        <input type="hidden" name="id_pret" value="<?= $pret["id_pret"] ?>">
+                                                <input type="hidden" name="id_pret" value="<?= $pret["id_pret"] ?>">
 
-        <button type="submit" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 transition">
-            Retourner
-        </button>
-    </form>
+                                                <button type="submit" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 transition">
+                                                    Retourner
+                                                </button>
+                                            </form>
                                         <?php else: ?>
                                             <span class="text-xs text-slate-400">Terminé</span>
                                         <?php endif; ?>
