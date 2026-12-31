@@ -8,7 +8,7 @@ abstract class Ouvrage
     private $nombre_exempllaires;
     protected array $categories;
 
-    public function __construct($id,$titre,$auteur,$anne_publication,$nombre_exempllaires,$categories){
+    public function __construct($id,$titre,$auteur,$anne_publication,$nombre_exempllaires,$categories=[]){
          $this->id=$id;
          $this->titre=$titre;
          $this->auteur=$auteur;
