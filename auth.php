@@ -7,6 +7,8 @@ if(empty($email)||empty($password)){
     header("Location: login.php");
     exit;
 }
+$pdo =new Connexion();
+$pdo=$pdo->connectDB();
 $sql="select * from users where email =:email";
 $stmt=$pdo->prepare($sql);
 $stmt->execute([
@@ -30,4 +32,3 @@ if($user && password_verify($password,$user["password"])){
 
 }
 
-?>
