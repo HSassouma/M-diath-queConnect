@@ -9,7 +9,7 @@ class Utilisateur
     private $password;
     private $role;
 
-    public function __construct($id, $nom, $prenom, $email, $password, $role)
+    public function __construct($id, $nom, $prenom, $email, $password, $role="admin")
     {
         $this->id = $id;
         $this->name = $nom;
@@ -18,6 +18,9 @@ class Utilisateur
         $this->password = $password;
         $this->role = $role;
 
+    }
+    public function getId(){
+        return $this->id;
     }
 
     public function getName()
