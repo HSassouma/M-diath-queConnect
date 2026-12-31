@@ -3,6 +3,7 @@
 class Dvd extends Ouvrage
 {
     private int $dureeMinutes;
+    public $type_ouvrage="dvd";
 
     public function __construct($id, $titre, $auteur, $anne_publication, $nombre_exempllaires, int $dureeMinutes)
     {
