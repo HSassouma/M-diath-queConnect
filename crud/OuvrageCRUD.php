@@ -44,4 +44,14 @@ class Ouvrage_crud
 
         return $stmt->rowCount() > 0;
     }
+    public function supprimer(){
+        $sql="delete from ouvrage where id=:id;";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([
+            "id"=>$this->ouvrage->getId()
+            ]);
+            return $stmt->rowCount() > 0;
+    }
+
+    
 }
